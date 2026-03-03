@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+JP:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════
+   DEMON SLAYER PORTFOLIO – Global Design Tokens
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Color Palette */
+  --color-crimson: #8B0000;
+  --color-crimson-light: #C41E3A;
+  --color-crimson-dark: #4A0000;
+  --color-ember: #D4A017;
+  --color-ember-light: #F5C842;
+  --color-midnight: #0A0A0F;
+  --color-midnight-light: #12121A;
+  --color-midnight-mid: #1C1C28;
+  --color-ash: #F5F0E8;
+  --color-ash-dark: #C8C0B0;
+  --color-water: #1E4D7B;
+  --color-water-light: #2E7DC0;
+  --color-sakura: #FFB7C5;
+  --color-purple-dark: #2D1B4E;
+
+  /* Typography */
+  --font-cinzel: 'Cinzel', serif;
+  --font-noto: 'Noto Serif JP', serif;
+  --font-inter: 'Inter', sans-serif;
+
+  /* Spacing */
+  --section-padding: clamp(4rem, 8vw, 8rem);
+  --container-width: min(90vw, 1200px);
+
+  /* Glow Effects */
+  --glow-crimson: 0 0 20px rgba(139, 0, 0, 0.6), 0 0 60px rgba(139, 0, 0, 0.3);
+  --glow-ember: 0 0 20px rgba(212, 160, 23, 0.6), 0 0 60px rgba(212, 160, 23, 0.3);
+  --glow-water: 0 0 20px rgba(30, 77, 123, 0.6), 0 0 60px rgba(30, 77, 123, 0.3);
+  --glow-sakura: 0 0 20px rgba(255, 183, 197, 0.5), 0 0 60px rgba(255, 183, 197, 0.2);
+
+  /* Transitions */
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-midnight);
+  color: var(--color-ash);
+  font-family: var(--font-inter);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none; /* hidden for custom cursor */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-midnight-mid);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-crimson) 0%, var(--color-ember) 100%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crimson-light);
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 0, 0, 0.4);
+  color: var(--color-ember-light);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-cinzel);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.section-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-ash) 0%, var(--color-ember) 50%, var(--color-crimson-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  position: relative;
+}
+
+.section-subtitle {
+  font-family: var(--font-noto);
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  color: var(--color-ash-dark);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
+.container {
+  width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+section {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLASSMORPHISM CARDS
+   ═══════════════════════════════════════════════════════════════ */
+
+.glass-card {
+  background: rgba(28, 28, 40, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 160, 23, 0.15);
+  border-radius: 12px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 160, 23, 0.4);
+  box-shadow: var(--glow-ember);
+  transform: translateY(-4px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   JAPANESE PATTERN BACKGROUNDS
+   ═══════════════════════════════════════════════════════════════ */
+
+.pattern-asanoha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(212,160,23,0.05)' stroke-width='0.5'/%3E%3Cpath d='M30 15L45 30L30 45L15 30Z' fill='none' stroke='rgba(212,160,23,0.08)' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+.pattern-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cellipse cx='20' cy='40' rx='20' ry='20' fill='none' stroke='rgba(30,77,123,0.08)' stroke-width='0.5'/%3E%3Cellipse cx='0' cy='40' rx='20' ry='20' fill='none' stroke='rgba(30,77,123,0.08)' stroke-width='0.5'/%3E%3Cellipse cx='40' cy='40' rx='20' ry='20' fill='none' stroke='rgba(30,77,123,0.08)' stroke-width='0.5'/%3E%3Cellipse cx='20' cy='20' rx='20' ry='20' fill='none' stroke='rgba(30,77,123,0.05)' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTON STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, var(--color-crimson), var(--color-crimson-light));
+  color: var(--color-ash);
+  font-family: var(--font-cinzel);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-ember), var(--color-ember-light));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-crimson);
+  transform: translateY(-2px);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 2rem;
+  background: transparent;
+  color: var(--color-ember);
+  font-family: var(--font-cinzel);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 1px solid var(--color-ember);
+  border-radius: 6px;
+  cursor: none;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  background: rgba(212, 160, 23, 0.1);
+  box-shadow: var(--glow-ember);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DIVIDER / ORNAMENT
+   ═══════════════════════════════════════════════════════════════ */
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-ember), transparent);
+}
+
+.ornament-divider span {
+  color: var(--color-ember);
+  font-size: 1.2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SLASH EFFECT OVERLAY
+   ═══════════════════════════════════════════════════════════════ */
+
+.slash-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE HELPERS
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 4rem;
+  }
+  body {
+    cursor: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REACT THREE FIBER CANVAS
+   ═══════════════════════════════════════════════════════════════ */
+
+canvas {
+  outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION REVEAL ANIMATION (GSAP target classes)
+   ═══════════════════════════════════════════════════════════════ */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}

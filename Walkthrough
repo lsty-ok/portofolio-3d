@@ -1,0 +1,120 @@
+# 🗡️ 3D Anime Portfolio – Demon Slayer Theme: Walkthrough
+
+## What Was Built
+
+A fully interactive, cinematic anime-themed personal developer portfolio website with 7 complete sections, deployed locally at **http://localhost:5173**.
+
+---
+
+## Sections Built ✅
+
+### 🔥 1. Hero / Landing
+![Hero Section](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\hero_top.png)
+- Full-screen section with animated **Three.js R3F** scene
+- Procedural "Sun-Breathing" orb with 3 orbiting torii rings (ember gold, crimson, water blue)
+- Flame particle system (200 particles, additive blending)
+- **GSAP timeline** text reveal: title, subtitle, CTA buttons
+- Japanese kanji decorative text (ファイター & デベロッパー)
+- `@react-three/postprocessing` Bloom + Chromatic Aberration effects
+- Animated scroll indicator
+
+---
+
+### 👤 2. Profile & Education
+![Profile Section](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\profile.png)
+- Circular avatar with SVG seigaiha border and ember cardinal markers
+- Glassmorphism bio card with quick-info grid
+- Vertical education **timeline** with GSAP ScrollTrigger reveal animation
+- Asanoha pattern markers on timeline nodes
+
+---
+
+### ⚔️ 3. Skills & Expertise
+![Skills Section](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\skills.png)
+- 12 skill cards in a responsive grid with **3 element types**: 水 Technical (water blue), 炎 Creative (ember gold), 🌸 Design (sakura pink)
+- Animated progress bars (Framer Motion `whileInView`)
+- Hover aura glow per element type
+- Cross-discipline pill tags (12 items) with hover scale effect
+- Kikkō hexagon background pattern
+
+---
+
+### 🎨 4. Projects (4 Categories)
+![Projects — Creative](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\projects.png)
+![Projects — IT/Developer (filter verified)](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\projects_it.png)
+- 4 filter tabs: **🎨 Creative · 💻 IT/Developer · 📚 Education/Research · 📊 Business/Marketing**
+- Tab switch uses **CSS clip-path slash wipe** transition (diagonal reveal)
+- Glassmorphism project cards with per-project accent color
+- Hover slash effect on each card
+- Tech tag badges + GitHub/Live links
+
+---
+
+### 🏆 5. Achievements & Certifications
+![Achievements](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\achievements.png)
+- 4 achievement cards with scroll-reveal `x: -40` stagger (Framer Motion)
+- 6 certification badges with per-issuer accent colors
+- Raimon/hexagon geometric background overlay
+
+---
+
+### ⚙️ 6. Tech Stack
+![Tech Stack](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\techstack.png)
+- 16 tech icons in filterable grid (All / Frontend / Backend / 3D-Creative / DevOps)
+- Live **R3F torus-knot** 3D display with OrbitControls auto-rotate
+- Hover tooltip showing tech name + category
+- Spring animation on filter change
+
+---
+
+### 📩 7. Contact
+![Contact](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\contact.png)
+- Interactive **Canvas API water-ripple** background (follows mouse)
+- Anime-styled form with katana-edge bottom-border inputs
+- Send success animation (⚔️ splash state)
+- Social links (GitHub, LinkedIn, Instagram, Dribbble) with colored aura hover
+- Availability status badge with green pulse glow
+- Footer with Japanese quote
+
+---
+
+## Global Features ✅
+
+| Feature | Implementation |
+|---|---|
+| Custom cursor | Dot + trailing aura ring, color-shifts per section |
+| Page loader | Kanji circle SVG draw → screen-split slash → reveal |
+| Navbar | Bilingual JP/EN labels, active tracking, mobile drawer |
+| Particles | `tsparticles-slim` sakura + ember floating particles |
+| Responsive | All sections adapt at mobile/tablet/desktop breakpoints |
+| Fonts | Cinzel (titles) + Noto Serif JP (Japanese) + Inter (body) |
+| Patterns | Asanoha, Seigaiha, Kikkō SVG patterns per section |
+| Scroll | Smooth native scroll + GSAP ScrollTrigger reveals |
+
+---
+
+## Validation Results
+
+- ✅ **Dev server running**: `http://localhost:5173`
+- ✅ **All 7 sections render** with correct dark anime theme
+- ✅ **Projects filter works**: Switching to "IT/Developer" showed correct 3 projects
+- ✅ **No red console errors** (only minor Three.js Clock deprecation notice)
+- ✅ **Navbar navigation** scrolls correctly to all sections
+- ✅ **Responsive layout**: Tested at multiple viewport sizes
+
+---
+
+## 🚀 How to Run
+
+```bash
+cd c:/Antigrafity/test
+npx vite --port 5173
+```
+
+Then open **[http://localhost:5173](http://localhost:5173)** in your browser.
+
+---
+
+## 📺 Browser Recording
+
+![Portfolio Demo Recording](C:\Users\Asus\.gemini\antigravity\brain\76f828e0-a254-49f6-b4f9-079f9ea27903\portfolio_live_demo_1772560016906.webp)
